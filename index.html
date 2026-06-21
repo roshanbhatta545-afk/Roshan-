@@ -1,0 +1,281 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Love Story ❤️</title>
+
+<style>
+html, body{
+margin:0;
+padding:0;
+height:100%;
+overflow:hidden;
+font-family:"Segoe UI",sans-serif;
+}
+
+/* 🌸 CINEMATIC BACKGROUND */
+.bg{
+position:fixed;
+inset:0;
+background:url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover;
+filter:brightness(0.5);
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+/* 🎬 START SCREEN */
+.start{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:black;
+color:white;
+z-index:9999;
+text-align:center;
+}
+
+.start h1{
+color:#ff4d6d;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+/* 📖 PAGE SYSTEM */
+.page{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:30px;
+color:white;
+opacity:0;
+transform:scale(1.05);
+transition:0.8s ease;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+transform:scale(1);
+}
+
+/* 💖 TEXT */
+h1,h2{
+font-weight:300;
+}
+
+p{
+max-width:700px;
+font-size:18px;
+line-height:1.7;
+}
+
+/* 🌸 BUTTON */
+button{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:30px;
+background:rgba(255,255,255,0.2);
+color:white;
+backdrop-filter:blur(10px);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:white;
+color:black;
+}
+
+/* 📸 GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+width:90%;
+max-width:500px;
+margin-top:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+}
+
+/* ❤️ HEARTS */
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4d6d;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 BACKGROUND -->
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- 🎬 START -->
+<div class="start" id="start">
+<h1>💖 Cute Love Story</h1>
+<p>Made just for you my love ❤️</p>
+<button onclick="startStory()">▶ Start Story</button>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<!-- 📖 PAGE 1 -->
+<div class="page active" id="p1">
+<h1>💖 Our Story Begins</h1>
+<p>Welcome to the the small world made by your cutiie pie baby❤️</p>
+<button onclick="next(2)">Continue ➜</button>
+</div>
+
+<!-- 📖 PAGE 2 -->
+<div class="page" id="p2">
+<h2>💌 Why I Love You the most</h2>
+<p>
+Your eyes ✨ that calm my mind<br>
+Your hair 🌸 that feels like poetry<br>
+Your kindness 💕 that never leaves<br>
+Your support ❤️ that holds me<br>
+Your personality that attracts the whole world to you <br> 
+I love how you’re real in every way your moods, your laugh, your little habits, your silly cute moments, and even your flaws that make you uniquely you. I love how you can turn ordinary moments into something special just by being there.
+</p>
+<button onclick="next(3)">Continue ➜</button>
+</div>
+
+<!-- 📖 PAGE 3 -->
+<div class="page" id="p3">
+<h2>Special message for my special person</h2>
+<p>Your Einstein & My Elsa 💖 — a strange journey turned into destiny. I just wanted to remind you that you’re really special to me. You have this way of making my world feel calmer and brighter at the same time. Even on my busiest days, thinking about you makes everything better. I don’t know what I did to deserve you, but I’m really grateful you’re in my life. ❤️<br> I love you so much my pretty girl only mine Honeybun sweetcheeks sweetheart<br> Your baby loves you so muchhhhhh more than anything. <br>
+  My love for you tends to infinity more than anything else exits in this universe</p>
+<button onclick="next(4)">Continue ➜</button>
+</div>
+
+<!-- 📖 PAGE 4 (PHOTOS FIXED) -->
+<div class="page" id="p4">
+<h2>📸 Memories</h2>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+<button onclick="next(5)">Continue ➜</button>
+</div>
+
+<!-- 📖 PAGE 5 -->
+<div class="page" id="p5">
+<h2>💌 Love Letter</h2>
+<p>
+Rushika ❤️<br><br>
+
+You are not just a person…<br>
+You are my peace, my comfort, my smile.<br><br>
+
+Even the smallest moments with you feel special ✨<br><br>
+
+If love had a face, it would look like you 💖 
+Happy Birthday ❤️ my princess
+You are one of the most important people in my life, and I hope you always remember how valued and appreciated you are. I wish your happiness stays with you not just today, but all year long
+</p>
+<button onclick="next(6)">Continue ➜</button>
+</div>
+
+<!-- 📖 FINAL -->
+<div class="page" id="p6">
+<h1>🎁 Final Surprise</h1>
+<p id="msg"></p>
+<button onclick="final()">Reveal ❤️</button>
+</div>
+
+<script>
+
+let musicStarted=false;
+
+/* ▶ START STORY (SAFE OPEN FIX) */
+function startStory(){
+document.getElementById("start").style.display="none";
+showPage(1);
+}
+
+/* 📖 PAGE SWITCH */
+function next(n){
+showPage(n);
+}
+
+/* 💡 CENTRAL CONTROLLER */
+function showPage(n){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+setTimeout(()=>{
+document.getElementById("p"+n).classList.add("active");
+},120);
+
+/* 🎵 MUSIC FIX */
+if(!musicStarted){
+let m=document.getElementById("music");
+m.play().catch(()=>{});
+musicStarted=true;
+}
+}
+
+/* 💌 FINAL MESSAGE */
+function final(){
+document.getElementById("msg").innerHTML=
+"💖 Rushika ❤️ You are my forever story — Roshan 💕";
+}
+
+/* ❤️ HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
